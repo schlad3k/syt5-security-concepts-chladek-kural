@@ -14,10 +14,11 @@ public class AdStartupCheck implements ApplicationRunner {
 
     private final ActiveDirectoryLdapAuthenticationProvider adProvider;
 
-    @Value("${AD_USER}")
+    // Mit Default-Value "" damit fehlende Env-Variablen den Start nicht abbrechen
+    @Value("${AD_USER:}")
     private String adUser;
 
-    @Value("${AD_PASSWORD}")
+    @Value("${AD_PASSWORD:}")
     private String adPassword;
 
     public AdStartupCheck(ActiveDirectoryLdapAuthenticationProvider adProvider) {
@@ -35,10 +36,9 @@ public class AdStartupCheck implements ApplicationRunner {
         // 1. ENV-Variablen vorhanden?
         if (adUser == null || adUser.isBlank() ||
                 adPassword == null || adPassword.isBlank()) {
-
-            throw new IllegalStateException(
-                    "❌  AD_USER oder AD_PASSWORD in Enviroment Variablen fehlt – Application startet nicht\n\n\n\n"
-            );
+            // Auf Plattformen ohne AD (z.B. Heroku) nur Warnung ausgeben und Check überspringen
+            System.out.println("⚠  AD_STARTUP_CHECK übersprungen: AD_USER/AD_PASSWORD nicht gesetzt.");
+            return;
         }
         try {
             // WICHTIG: vollen UPN (z.B. schladek@student.tgm.ac.at) verwenden,
