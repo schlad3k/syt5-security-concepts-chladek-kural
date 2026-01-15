@@ -152,6 +152,36 @@ The application will start on `http://localhost:8081`
 ./gradlew test --tests "com.windpark.controller.WindparkControllerTest"
 ```
 
+### Run Cypress Integration Tests (UI)
+
+These tests use Cypress to perform browser-based integration checks against the running application.
+
+1. Start the application (for example):
+
+```bash
+./gradlew bootRun
+# or
+./run.sh
+```
+
+2. In another terminal, install Node dependencies (first time only):
+
+```bash
+npm install
+```
+
+3. Run the Cypress integration tests:
+
+```bash
+# Headed mode (Cypress app)
+npm run cypress:open
+
+# Headless mode
+npm run cypress:run
+```
+
+The Cypress tests assume the application is available at http://localhost:8081 and only cover UI integration flows (not full end-to-end authentication against external providers).
+
 ## Testing with cURL
 
 ### Test Homepage (No Auth)
