@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.oauth2.client.CommonOAuth2Provider;
 import org.springframework.security.oauth2.client.registration.ClientRegistration;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.oauth2.client.registration.InMemoryClientRegistrationRepository;
@@ -31,6 +32,25 @@ public class ConditionalOAuth2ClientConfiguration {
 
     @Value("${GITHUB_CLIENT_SECRET:}")
     private String githubClientSecret;
+
+    @Value("${HEROKU_APP_NAME:localhost}")
+    private String appName;
+
+    private ClientRegistration googleClientRegistration() {
+        String redirectUri;
+
+        if ("localhost".equals(appName)) {
+            redirectUri = "http://localhost:8080/login/oauth2/code/google";
+        } else {
+            redirectUri = "https://" + appName + ".herokuapp.com/login/oauth2/code/google";
+        }
+
+        return CommonOAuth2Provider.GOOGLE.getBuilder("google")
+                .clientId(googleClientId)
+                .clientSecret(googleClientSecret)
+                .redirectUri(redirectUri)
+                .build();
+    }
 
     /**
      * Only create ClientRegistrationRepository if at least one OAuth client ID is provided.
