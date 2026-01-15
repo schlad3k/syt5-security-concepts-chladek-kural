@@ -207,6 +207,48 @@ docker run -p 8081:8081 \
   windpark-portal
 ```
 
+### Deployment auf Heroku (Maven)
+
+Heroku erkennt die vorhandene `pom.xml` und baut die Anwendung standardmäßig mit **Maven**.
+Die für LDAP/Active Directory benötigten Abhängigkeiten (u.a. `spring-boot-starter-data-ldap`)
+sind bereits im POM hinterlegt, so dass der Build auf Heroku funktioniert.
+
+#### AD-Startup-Check
+
+Für die Active-Directory-Integration gibt es einen Startup-Check (`AdStartupCheck`), der beim
+Anwendungsstart einmalig versucht, sich mit dem AD zu verbinden. Das Verhalten ist:
+
+- Wenn die Umgebungsvariablen `AD_USER` **und** `AD_PASSWORD` gesetzt sind,
+  wird ein echter Login gegen das AD durchgeführt.
+- Wenn eine der beiden Variablen fehlt oder leer ist, wird der Check übersprungen und nur
+  eine Warnung auf `stdout` ausgegeben, damit die Anwendung z.B. auf Heroku auch ohne
+  erreichbares AD starten kann.
+- Optional kann der Check komplett deaktiviert werden, indem die Variable
+  `SKIP_AD_STARTUP_CHECK=true` gesetzt wird.
+
+#### Beispiel: Heroku Config Vars setzen
+
+Die notwendigen Umgebungsvariablen werden auf Heroku mit `heroku config:set` gesetzt
+(z.B. über die CLI). **Trage deine echten Secrets an den mit `{{...}}` markierten Stellen ein.**
+
+```bash path=null start=null
+heroku config:set \
+  AD_USER='{{AD_USER}}' \
+  AD_PASSWORD='{{AD_PASSWORD}}' \
+  AUTH_MODE='both' \
+  GITHUB_CLIENT_ID='{{GITHUB_CLIENT_ID}}' \
+  GITHUB_CLIENT_SECRET='{{GITHUB_CLIENT_SECRET}}' \
+  GOOGLE_CLIENT_ID='{{GOOGLE_CLIENT_ID}}' \
+  GOOGLE_CLIENT_SECRET='{{GOOGLE_CLIENT_SECRET}}' \
+  LDAP_URL='ldap://dc-01.tgm.ac.at:389' \
+  LDAP_BASE='dc=tgm,dc=ac,dc=at' \
+  LDAP_USERNAME='cn=readonly,dc=tgm,dc=ac,dc=at' \
+  LDAP_PASSWORD='{{LDAP_PASSWORD}}' \
+  # optional: AD-Startup-Check komplett überspringen (z.B. Demo ohne AD)
+  SKIP_AD_STARTUP_CHECK='true' \
+  --app <dein-heroku-app-name>
+```
+
 ## Troubleshooting
 
 ### LDAP Connection Timeout
