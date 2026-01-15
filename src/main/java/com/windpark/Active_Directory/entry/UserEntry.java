@@ -102,6 +102,15 @@ public class UserEntry {
     private @Attribute(name = "userPrincipalName") String userPrincipalName;
     private @Attribute(name = "uSNChanged") String uSNChanged;
     private @Attribute(name = "uSNCreated") String uSNCreated;
+ 
+    // Explizite Methoden, damit das Projekt auch ohne Lombok-Annotation-Processing baut
+    public java.util.Set<Name> getMemberOf() {
+        return memberOf;
+    }
+
+    public void setGroups(java.util.Set<com.windpark.Active_Directory.entry.GroupEntry> groups) {
+        this.groups = groups;
+    }
 
     @Override
     public String toString() {

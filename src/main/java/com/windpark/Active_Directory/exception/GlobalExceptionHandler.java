@@ -1,6 +1,7 @@
 package com.windpark.Active_Directory.exception;
 
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -23,8 +24,8 @@ import java.util.NoSuchElementException;
 
 @ControllerAdvice
 @ResponseBody
-@Slf4j
 public class GlobalExceptionHandler {
+    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
     private final HttpHeaders headers = new HttpHeaders();
 
     GlobalExceptionHandler() {

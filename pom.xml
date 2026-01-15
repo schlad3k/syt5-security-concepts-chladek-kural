@@ -53,6 +53,11 @@
             <groupId>com.unboundid</groupId>
             <artifactId>unboundid-ldapsdk</artifactId>
         </dependency>
+        <!-- Spring Data LDAP (für LdapRepository & EnableLdapRepositories) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-ldap</artifactId>
+        </dependency>
 
         <!-- Thymeleaf -->
         <dependency>
