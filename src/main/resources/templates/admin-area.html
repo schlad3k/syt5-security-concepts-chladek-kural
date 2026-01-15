@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administratorbereich - Windpark Portal</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">Windpark Portal</a>
+            <div class="d-flex">
+                <a href="/dashboard" class="btn btn-outline-light me-2">Dashboard</a>
+                <form th:action="@{/logout}" method="post" class="d-inline">
+                    <button class="btn btn-outline-light" type="submit">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    <div class="container mt-5">
+        <div class="alert alert-warning">
+            <h4 class="alert-heading">Administratorbereich</h4>
+            <p th:text="${message}">Willkommen im Administratorbereich</p>
+            <hr>
+            <p class="mb-0">Administrator: <strong th:text="${username}"></strong></p>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Administrative Funktionen</h5>
+                <ul>
+                    <li>Benutzerverwaltung</li>
+                    <li>Rollenverwaltung</li>
+                    <li>Systemkonfiguration</li>
+                    <li>Logs und Audit-Trails</li>
+                    <li>Windpark-Konfiguration</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

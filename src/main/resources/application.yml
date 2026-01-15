@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: windpark-portal
+  
+  # OAuth2 Configuration - only register clients if IDs are provided
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope:
+              - user:email
+              - read:user
+          github:
+            client-id: ${GITHUB_CLIENT_ID}
+            client-secret: ${GITHUB_CLIENT_SECRET}
+            scope:
+              - user:email
+              - read:user
+
+  # LDAP/Active Directory Configuration
+  ldap:
+    urls: ${LDAP_URL:ldap://dc-01.tgm.ac.at:389}
+    base: ${LDAP_BASE:dc=tgm,dc=ac,dc=at}
+    username: ${LDAP_USERNAME:cn=readonly,dc=tgm,dc=ac,dc=at}
+    password: ${LDAP_PASSWORD:}
+
+# Windpark Configuration
+windpark:
+  authentication:
+    mode: ${AUTH_MODE:both} # oauth, ldap, or both
+  admin-group: CN=WindparkAdmins,OU=Groups,DC=tgm,DC=ac,DC=at
+  user-group: CN=WindparkUsers,OU=Groups,DC=tgm,DC=ac,DC=at
+
+# Server Configuration
+server:
+  port: 8081
+
+# Logging
+logging:
+  level:
+    root: INFO
+    org.springframework.security: INFO
+    org.springframework.security.oauth2: INFO
+    org.springframework.ldap: INFO
+    com.windpark: DEBUG
+
