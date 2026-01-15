@@ -50,6 +50,15 @@ dependencies {
     // Testing
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.security:spring-security-test'
+    // Spring Data LDAP
+    implementation 'org.springframework.boot:spring-boot-starter-data-ldap'
+
+    // Oder falls du spezifische Version brauchst:
+    implementation 'org.springframework.data:spring-data-ldap:3.2.0'
+
+    // Lombok für @Slf4j (für die log Variablen)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
 }
 
 tasks.named('test') {
