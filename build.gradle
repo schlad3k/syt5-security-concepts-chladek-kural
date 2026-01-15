@@ -69,3 +69,4 @@ tasks.named('bootJar') {
     archiveFileName = 'windpark-portal.jar'
 }
 
+
