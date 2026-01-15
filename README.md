@@ -209,9 +209,7 @@ docker run -p 8081:8081 \
 
 ### Deployment auf Heroku (Maven)
 
-Heroku erkennt die vorhandene `pom.xml` und baut die Anwendung standardmäßig mit **Maven**.
-Die für LDAP/Active Directory benötigten Abhängigkeiten (u.a. `spring-boot-starter-data-ldap`)
-sind bereits im POM hinterlegt, so dass der Build auf Heroku funktioniert.
+Das Deployment hat partiell funktioniert. Sich über das LDAP einzuloggen erfordert eine Proxy Verbindung zum TGM server. Das Einloggen über Google und Github funktioniert auch nicht, weil die hingerlegten urls nicht übereinstimmen.
 
 #### AD-Startup-Check
 
